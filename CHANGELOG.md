@@ -19,6 +19,9 @@ this project aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0
   released with. The source of the Zeta engine is still not published.
 - A release now carries `LICENSE`, `NOTICE` and `RUST-STD-COPYRIGHT.html` beside
   `THIRD-PARTY-NOTICES.txt`, and `scripts/fetch-artifact.sh` fetches them.
+- **`knowledge.subject_peer` has to name a row of the `peer` table.** The engine now
+  enforces that foreign key, so attributing a fact to a peer that was never inserted
+  fails. `docs/api.md` has the recipe.
 
 ## [0.1.0] — 2026-09-01
 
