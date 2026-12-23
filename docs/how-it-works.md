@@ -107,7 +107,7 @@ live in the framework's source — which is the reference for them.
   the invariants, the APIs.
 - **Zeta engine**: source not published. Documented at the SQL
   level by zeta-lite's `docs/sql_reference.md`.
-- **zengram-lite artifact**: a prebuilt binary under Apache-2.0. The glue crate
+- **zengram-lite artifact**: a prebuilt binary, under Apache-2.0 after v0.1.0. The glue crate
   (`zengram-wasm`) links `zeta-wasm` + the framework into one cdylib and must
   be built in the closed monorepo, so the `.wasm` is *distributed*, not
   buildable from public source alone — the same model as zeta-lite.

@@ -5,7 +5,7 @@ the Zeta database engine that runs entirely inside the browser (or a JS runtime)
 — in the page's own sandbox, with no server and no network. Its security posture
 is shaped around being a well-behaved client-side guest.
 
-> Zengram Lite is Apache-2.0 licensed; the framework and engine source are not in this
+> Zengram Lite is Apache-2.0 licensed after v0.1.0; the framework and engine source are not in this
 > repo (the shipped `.wasm` is a prebuilt binary). Please report vulnerabilities
 > privately (see below) rather than in public issues, so a fix can ship before
 > details are public.

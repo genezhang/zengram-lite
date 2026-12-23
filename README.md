@@ -32,7 +32,7 @@ fully client-side, no server, no network.
   `build-from-source.sh` (rebuild from the monorepo; maintainers only).
 - `docs/` — [API reference](./docs/api.md), [how the memory works](./docs/how-it-works.md), and [engine modes](./docs/engine-modes.md).
 - `examples/` — [hello.mjs](./examples/hello.mjs), a minimal runnable tour of the memory tier (Node).
-- `LICENSE`, `NOTICE` — Apache-2.0, for the compiled artifact and everything here.
+- `LICENSE`, `NOTICE` — Apache-2.0, for everything here and every build after v0.1.0.
 
 **This repo does not contain the framework or engine source.** The compiled
 `zengram_wasm_bg.wasm` is built in the monorepo (`crates/zengram-wasm`) and
@@ -177,7 +177,8 @@ source" in the OSI sense. The CodeMirror bundle in `demo/playground/vendor/` kee
 own MIT license.
 
 If you redistribute the `.wasm`, keep `LICENSE`, `NOTICE`, `THIRD-PARTY-NOTICES.txt`
-and `RUST-STD-COPYRIGHT.html` with it; a release carries all four.
+and `RUST-STD-COPYRIGHT.html` with it; every release after
+v0.1.0 carries all four.
 
 **v0.1.0 is not covered by this:** it was released under the earlier
 [Zengram Lite License](https://github.com/genezhang/zengram-lite/blob/v0.1.0/LICENSE),
