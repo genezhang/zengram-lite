@@ -5,12 +5,13 @@
 running in a browser tab can **remember** facts and **recall** them by meaning —
 fully client-side, no server, no network.
 
-> **Free to use, including commercially.** This repo is the public distribution
+> **Apache-2.0.** The files in this repo, and every compiled build released after
+> v0.1.0, are licensed under the [Apache License 2.0](./LICENSE). This repo is the public distribution
 > mirror: the hand-authored demo plus the mechanics to fetch/run the published
 > `.wasm`. The **Zengram framework** source is planned for open-source release
-> under **Apache-2.0** (publication pending); the **Zeta engine** stays closed.
-> The shipped `.wasm` links both, so it is distributed as a prebuilt binary. See
-> [LICENSE](./LICENSE).
+> under the same license (publication pending); the **Zeta engine** source is not
+> published. The shipped `.wasm` links both, so it is distributed as a prebuilt
+> binary (see [License](#license)).
 
 - **Semantic memory** — hybrid vector + full-text recall over a local store.
 - **Superset bundle** — the same `.wasm` also carries the full
@@ -31,8 +32,7 @@ fully client-side, no server, no network.
   `build-from-source.sh` (rebuild from the monorepo; maintainers only).
 - `docs/` — [API reference](./docs/api.md), [how the memory works](./docs/how-it-works.md), and [engine modes](./docs/engine-modes.md).
 - `examples/` — [hello.mjs](./examples/hello.mjs), a minimal runnable tour of the memory tier (Node).
-- `LICENSE` — Zengram Lite License (free for any use, including commercial; the
-  compiled artifact is distributed, not itself open source).
+- `LICENSE`, `NOTICE` — Apache-2.0, for the compiled artifact and everything here.
 
 **This repo does not contain the framework or engine source.** The compiled
 `zengram_wasm_bg.wasm` is built in the monorepo (`crates/zengram-wasm`) and
@@ -169,7 +169,16 @@ behavior.
 
 ## License
 
-[Zengram Lite License](./LICENSE) — free for commercial use; the framework and
-engine source are not open. `THIRD-PARTY-NOTICES.txt` (shipped in the npm
-package and fetched alongside the `.wasm`) lists the open-source crates linked
-into the artifact.
+[Apache License 2.0](./LICENSE), see also [NOTICE](./NOTICE). It covers the compiled
+`.wasm`, its JavaScript/TypeScript glue, and the files in this repo. The Zeta
+engine's source code is not published and the license grants no access to it, so
+although Apache-2.0 is an OSI-approved license, the artifact as a whole is not "open
+source" in the OSI sense. The CodeMirror bundle in `demo/playground/vendor/` keeps its
+own MIT license.
+
+If you redistribute the `.wasm`, keep `LICENSE`, `NOTICE`, `THIRD-PARTY-NOTICES.txt`
+and `RUST-STD-COPYRIGHT.html` with it; a release carries all four.
+
+**v0.1.0 is not covered by this:** it was released under the earlier
+[Zengram Lite License](https://github.com/genezhang/zengram-lite/blob/v0.1.0/LICENSE),
+which still applies to that artifact. Releases after it are Apache-2.0.

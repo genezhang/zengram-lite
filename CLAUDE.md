@@ -6,8 +6,8 @@ Guidance for Claude Code when working in the **zengram-lite** public-facing repo
 
 zengram-lite is the **public distribution repo** for the WebAssembly build of the
 Zengram agentic-memory framework over the Zeta engine — the in-browser teaser for
-the Zengram + Zeta products. The compiled build is **free to use, including
-commercially**; the artifact itself is distributed, not open source. It mirrors
+the Zengram + Zeta products. The compiled build and this repo are **Apache-2.0**; the
+artifact links the unpublished Zeta engine, so don't call it open source. It mirrors
 the `genezhang/zeta-lite` distribution pattern: the framework/engine source stay
 in private monorepos (`genezhang/zengram`, `genezhang/zeta`), and this repo holds
 the **hand-authored surface** plus the mechanics to fetch/run the published
@@ -42,8 +42,9 @@ engines. zeta-lite stays the lean SQL-only package.
   (rebuild from the monorepo, maintainers only).
 - `docs/engine-modes.md` — own vs shared engine, and the reserved-table-name
   caveat.
-- `LICENSE` — Zengram Lite License (free to use, including commercially; **not**
-  open source — the framework/engine source is not in this repo).
+- `LICENSE`, `NOTICE` — Apache-2.0, for the compiled build and everything here. A
+  release attaches both, with `THIRD-PARTY-NOTICES.txt` and
+  `RUST-STD-COPYRIGHT.html`. v0.1.0 keeps the license it was released under.
 
 ## Source of truth
 

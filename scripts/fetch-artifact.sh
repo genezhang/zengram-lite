@@ -31,21 +31,33 @@ mkdir -p "$dest"
 # --target web output set.
 files=(zengram_wasm.js zengram_wasm_bg.wasm zengram_wasm.d.ts zengram_wasm_bg.wasm.d.ts)
 
-# The third-party license notices legally travel WITH the .wasm. Copied
-# best-effort (warn, don't fail) so an older artifact that predates the notices
-# file doesn't break the fetch — but a current artifact always carries it.
-notices_file="THIRD-PARTY-NOTICES.txt"
+# The license (Apache-2.0) and the third-party notices legally travel WITH the
+# .wasm. Copied best-effort (warn, don't fail) so an older artifact doesn't break
+# the fetch — but a current artifact always carries them all. (v0.1.0 has only
+# THIRD-PARTY-NOTICES.txt: it was released under the license in this repo's v0.1.0
+# tag.)
+notices_files=(LICENSE NOTICE THIRD-PARTY-NOTICES.txt RUST-STD-COPYRIGHT.html)
+
+# copy_notices <where, for the warning> <dir>... : each file from the first dir that
+# has it, after the .wasm. One that this artifact lacks is removed, or an earlier
+# fetch's license would stay beside it.
+copy_notices() {
+  local where="$1" f d; shift
+  for f in "${notices_files[@]}"; do
+    for d in "$@"; do
+      [[ -f "$d/$f" ]] && { cp "$d/$f" "$dest/$f"; continue 2; }
+    done
+    rm -f "$dest/$f"
+    echo "    (warning: $f not found in $where — should ship with the .wasm)" >&2
+  done
+}
 
 if [[ -n "${ZENGRAM_LITE_PKG:-}" ]]; then
   echo "==> copying artifact from local build: $ZENGRAM_LITE_PKG"
   for f in "${files[@]}"; do
     cp "$ZENGRAM_LITE_PKG/$f" "$dest/$f"
   done
-  if [[ -f "$ZENGRAM_LITE_PKG/$notices_file" ]]; then
-    cp "$ZENGRAM_LITE_PKG/$notices_file" "$dest/$notices_file"
-  else
-    echo "    (warning: $notices_file not found in build — should ship with the .wasm)" >&2
-  fi
+  copy_notices "the build" "$ZENGRAM_LITE_PKG"
 elif [[ -n "${ZENGRAM_LITE_NPM:-}" ]]; then
   ver="${1:-latest}"
   # npm dist-tags use bare versions; strip a leading v from a git-style tag.
@@ -108,15 +120,9 @@ elif [[ -n "${ZENGRAM_LITE_NPM:-}" ]]; then
       exit 1
     fi
   done
-  # The notices file ships at the tarball's package root (npm `files` list); it
-  # may not be inside a pkg-web/ subdir. Copy best-effort from either location.
-  if [[ -f "$srcdir/$notices_file" ]]; then
-    cp "$srcdir/$notices_file" "$dest/$notices_file"
-  elif [[ -f "$tmp/package/$notices_file" ]]; then
-    cp "$tmp/package/$notices_file" "$dest/$notices_file"
-  else
-    echo "    (warning: $notices_file not found in package — should ship with the .wasm)" >&2
-  fi
+  # They ship at the tarball's package root (npm `files` list) and may not be
+  # inside a pkg-web/ subdir. Copy best-effort from either location.
+  copy_notices "the package" "$srcdir" "$tmp/package"
 else
   # Default channel: download the web-target assets from the GitHub Release.
   # npm publication is pending; the Release is the primary distribution point.
@@ -140,7 +146,7 @@ else
 
   # Pull exactly the web-target files (+ notices) attached to the release.
   patterns=()
-  for f in "${files[@]}" "$notices_file"; do patterns+=(--pattern "$f"); done
+  for f in "${files[@]}" "${notices_files[@]}"; do patterns+=(--pattern "$f"); done
   gh release download "$tag" --repo "$repo" --dir "$tmp" "${patterns[@]}" \
     || { echo "!! failed to download release assets for $tag from $repo" >&2; exit 1; }
 
@@ -165,11 +171,7 @@ else
     [[ -f "$tmp/$f" ]] || { echo "!! release asset missing: $f" >&2; exit 1; }
     cp "$tmp/$f" "$dest/$f"
   done
-  if [[ -f "$tmp/$notices_file" ]]; then
-    cp "$tmp/$notices_file" "$dest/$notices_file"
-  else
-    echo "    (warning: $notices_file not attached to the release — should ship with the .wasm)" >&2
-  fi
+  copy_notices "the release" "$tmp"
 fi
 
 # Node module-type marker: the web target is an ES module. The repo root's

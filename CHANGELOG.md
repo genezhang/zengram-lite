@@ -9,6 +9,17 @@ committed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 this project aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **License: Apache-2.0**, for the compiled `.wasm`, its glue and the files in this
+  repo, in place of the Zengram Lite License. The restrictions on reverse engineering
+  and on building a competing product are gone. v0.1.0 stays under the license it was
+  released with. The source of the Zeta engine is still not published.
+- A release now carries `LICENSE`, `NOTICE` and `RUST-STD-COPYRIGHT.html` beside
+  `THIRD-PARTY-NOTICES.txt`, and `scripts/fetch-artifact.sh` fetches them.
+
 ## [0.1.0] — 2026-09-01
 
 Initial public preview of zengram-lite: the browser build of the Zengram
@@ -79,7 +90,7 @@ attached. Publication to npm as `zengram-lite` is pending; until then
 The **Zengram framework** source is planned for release as open source under
 **Apache-2.0** (publication pending). The **Zeta engine** remains closed. The
 zengram-lite `.wasm` links both and is therefore distributed as a prebuilt
-binary; see [LICENSE](./LICENSE) (Zengram Lite License — free for any use,
+binary; see [LICENSE](https://github.com/genezhang/zengram-lite/blob/v0.1.0/LICENSE) (Zengram Lite License — free for any use,
 including commercial).
 
 ### Build provenance
