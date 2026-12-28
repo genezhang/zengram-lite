@@ -1,0 +1,12 @@
+Zengram Lite
+Copyright 2026 Gene Zhang
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The compiled file zengram_wasm_bg.wasm incorporates third-party software. Its
+copyright and license notices are in THIRD-PARTY-NOTICES.txt and
+RUST-STD-COPYRIGHT.html, which are distributed with it.
+
+This repository also contains CodeMirror 6, Copyright (C) 2018-2021 by Marijn
+Haverbeke and others, under the MIT License: see
+demo/playground/vendor/LICENSE-codemirror.

@@ -97,7 +97,7 @@ Pure database work — they run even before you wire an embedder.
 | `mem.confirm(id)` | — | Fact seen/validated again → raise its confidence. |
 | `mem.contradict(id)` | — | Fact was wrong → lower its confidence. |
 | `mem.decay(halfLifeDays)` | `number` (facts updated) | Exponential importance decay with the given half-life; charges only the time since each fact's last decay. |
-| `mem.factsAboutPeer(peer, limit)` | `[{ id, scope, subject, content, importance }]` | Active facts attributed to a peer (e.g. `"peer-dana"`), most important first; `[]` when none. Attribution lives in `knowledge.subject_peer` — `remember()` has no peer parameter in v0.1, so set it with `query()` (`UPDATE knowledge SET subject_peer = $1 WHERE id = $2`). |
+| `mem.factsAboutPeer(peer, limit)` | `[{ id, scope, subject, content, importance }]` | Active facts attributed to a peer (e.g. `"peer-dana"`), most important first; `[]` when none. Attribution lives in `knowledge.subject_peer` — `remember()` has no peer parameter in v0.1, so set it with `query()` (`UPDATE knowledge SET subject_peer = $1 WHERE id = $2`). The peer has to be a row of the `peer` table: insert it first (`id`, `scope`, `display_name`, `time_created`, `time_updated`), or the update fails with a foreign key violation. v0.1.0 did not enforce that. |
 | `mem.query(sql, params?)` | `{ columns, rows }` | Raw SQL over the memory database, same shape as `ZetaDb.query`. Positional `$1`/`$2` binds; a write takes effect but returns an empty `rows` array. Prefer the typed methods for mutation — writing the framework's tables directly can break its invariants. |
 
 ### Agent surface (sessions, turns, tool calls, context)

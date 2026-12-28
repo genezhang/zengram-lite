@@ -120,7 +120,12 @@ assert(Array.isArray(peerFacts) && peerFacts.length === 0, "factsAboutPeer() wit
 console.log("factsAboutPeer('nobody') -> [] as expected");
 
 // With attribution: a fact's subject_peer marks who it is about. remember() has
-// no peer parameter in v0.1 — set it via query().
+// no peer parameter in v0.1 — set it via query(). It references the peer table,
+// so the peer has to exist first (v0.1.0 did not enforce that).
+mem2.query(
+  "INSERT INTO peer (id, scope, display_name, time_created, time_updated) VALUES ($1, $2, $3, $4, $4)",
+  ["peer-dana", scope, "Dana", Date.now()],
+);
 mem2.query("UPDATE knowledge SET subject_peer = $1 WHERE id = $2", ["peer-dana", id2]);
 const danaFacts = mem2.factsAboutPeer("peer-dana", 10);
 assert(danaFacts.length === 1, "factsAboutPeer() finds the attributed fact");

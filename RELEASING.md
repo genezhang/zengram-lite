@@ -12,7 +12,9 @@ keeps the tag, the release, the fetch script, and the docs in agreement.
 
 - [ ] The monorepo build is green and the web-target bundle exists
       (`ZETA_REPO=/path/to/zeta ./scripts/build-from-source.sh`, or a CI build
-      artifact). Confirm it carries `THIRD-PARTY-NOTICES.txt`.
+      artifact). Confirm it carries `LICENSE`, `NOTICE`, `THIRD-PARTY-NOTICES.txt` and
+      `RUST-STD-COPYRIGHT.html`: `crates/zengram-wasm/npm/build-npm.sh` in the monorepo
+      puts them into `pkg-web/` and stops when the notices are out of date.
 - [ ] Working tree clean, on `main`, up to date with `origin/main`.
 - [ ] Version decided (e.g. `0.1.0`). Below, `X.Y.Z` = the version,
       `vX.Y.Z` = the git tag.
@@ -46,8 +48,8 @@ gzip -c demo/pkg-web/zengram_wasm_bg.wasm | wc -c
 - [ ] `README.md`: confirm the "Status" note and any `vX.Y.Z` references are
       correct for this version.
 - [ ] Source-availability wording is consistent across `README.md`, `LICENSE`,
-      `CLAUDE.md`, and `docs/paper/` (framework: Apache-2.0, publication pending;
-      engine: closed; `.wasm`: prebuilt binary).
+      `CLAUDE.md`, and `docs/paper/` (artifact: Apache-2.0; framework: Apache-2.0,
+      publication pending; engine source: not published).
 - [ ] `package.json` `version` set to `X.Y.Z` if/when publishing to npm
       (currently `private`; see step 5).
 
@@ -104,7 +106,7 @@ work without a toolchain:
 - `zengram_wasm.js`
 - `zengram_wasm.d.ts`
 - `zengram_wasm_bg.wasm.d.ts`
-- `THIRD-PARTY-NOTICES.txt`
+- `LICENSE`, `NOTICE`, `THIRD-PARTY-NOTICES.txt`, `RUST-STD-COPYRIGHT.html`
 
 ```bash
 gh release create vX.Y.Z \
@@ -114,10 +116,10 @@ gh release create vX.Y.Z \
   /path/to/pkg-web/zengram_wasm.js \
   /path/to/pkg-web/zengram_wasm.d.ts \
   /path/to/pkg-web/zengram_wasm_bg.wasm.d.ts \
-  /path/to/pkg-web/THIRD-PARTY-NOTICES.txt
+  /path/to/pkg-web/{LICENSE,NOTICE,THIRD-PARTY-NOTICES.txt,RUST-STD-COPYRIGHT.html}
 ```
 
-- [ ] Release published with all five assets attached.
+- [ ] Release published with all eight assets attached.
 - [ ] Release notes include a **Build provenance** block with the three source
       SHAs from §3 (which monorepo commits this artifact was compiled from), e.g.:
 
